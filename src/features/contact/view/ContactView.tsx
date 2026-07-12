@@ -103,6 +103,11 @@ export default function ContactView() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    {formState === "error" && (
+                      <p className="text-xs text-red-650 font-mono bg-red-50 border border-red-200 p-3 rounded-lg leading-relaxed">
+                        Failed to submit message. Please ensure your environment has a valid Web3Forms Access Key configured.
+                      </p>
+                    )}
                     {/* Name Field */}
                     <div className="space-y-1">
                       <label className="text-xs font-mono text-stone-500 uppercase">

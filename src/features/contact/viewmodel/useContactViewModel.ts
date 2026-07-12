@@ -58,11 +58,27 @@ export function useContactViewModel() {
     setFormState("loading");
 
     try {
-      // Simulate network request
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      
-      setFormState("success");
-      setFormData({ name: "", email: "", message: "" }); // Reset form
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "YOUR_ACCESS_KEY_HERE",
+          name: formData.name,
+          email: formData.email,
+          message: `${formData.message}\n\nSent from StackForge Portfolio`,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setFormState("success");
+        setFormData({ name: "", email: "", message: "" }); // Reset form
+      } else {
+        setFormState("error");
+      }
     } catch {
       setFormState("error");
     }
