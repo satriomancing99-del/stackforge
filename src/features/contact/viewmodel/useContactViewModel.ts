@@ -65,7 +65,7 @@ export function useContactViewModel() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "YOUR_ACCESS_KEY_HERE",
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "2f24e138-7c6b-4e1d-bf18-f6434be21f36",
           name: formData.name,
           email: formData.email,
           message: `${formData.message}\n\nSent from StackForge Portfolio`,
